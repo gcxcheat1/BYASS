@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ONYX CORE — OnyxAuth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/jpeg" href="/logo.jpg" />
+  <link rel="stylesheet" href="/styles.css?v=6" />
+</head>
+<body>
+  <!-- ParticleRays WebGL2 Background -->
+  <div class="backdrop" aria-hidden="true">
+    <canvas id="particle-rays-canvas" class="particle-rays"></canvas>
+    <div class="grain"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-root" class="toast-root"></div>
+
+  <!-- PUBLIC 1-CLICK CLAIM VIEW (?claim=CODE) -->
+  <main id="claim-view" class="auth-stage hidden">
+    <section class="glass-card" style="max-width:460px;width:100%;text-align:center;padding:34px">
+      <div class="brand-mark" style="justify-content:center;margin-bottom:14px">
+        <span class="pulse-dot"></span>
+        <span class="brand-name">ONYX CORE</span>
+      </div>
+      <h2 id="claim-title" style="margin-bottom:6px">Free Trial Key</h2>
+      <p id="claim-sub" class="hint-text" style="margin-bottom:20px">Loading campaign...</p>
+      <button type="button" id="btn-claim-now" class="btn-obsidian">Claim 1-Click Key</button>
+      <div id="claim-result" style="margin-top:16px"></div>
+    </section>
+  </main>
+
+  <!-- AUTH VIEW (Split Glassmorphic Card — No Public Signup) -->
+  <main id="auth-view" class="auth-stage">
+    <section class="auth-card" id="auth-card">
+      <div class="auth-left">
+        <div class="brand-row">
+          <div class="brand-mark">
+            <img src="/logo.jpg" alt="ONYX CORE" class="brand-logo-img" />
+            <span class="brand-name">ONYX CORE</span>
+          </div>
+          <span class="brand-chip">ONYX LIB BYPASS</span>
+        </div>
+
+        <div class="auth-header">
+          <div class="auth-title-row">
+            <h1 id="auth-title">Sign In</h1>
+            <div id="login-preview-logo" class="login-preview-logo hidden"></div>
+          </div>
+          <p id="auth-subtitle">Continue with an Admin-allowed Gmail or Account</p>
+        </div>
+
+        <div class="mode-tabs" role="tablist">
+          <div class="mode-indicator" id="mode-indicator"></div>
+          <button type="button" class="mode-tab active" data-mode="login">Gmail / Account</button>
+          <button type="button" class="mode-tab" data-mode="key">License Key</button>
+        </div>
+
+        <form id="form-login" class="auth-form active" autocomplete="on">
+          <div class="field-group">
+            <div class="label-row">
+              <label for="login-user">Gmail or Username</label>
+              <span id="admin-auto-badge" class="auto-badge hidden">SUPERADMIN</span>
+            </div>
+            <div class="input-pill">
+              <input id="login-user" type="text" placeholder="Enter your email or username" required />
+            </div>
+          </div>
+          <div class="field-group">
+            <div class="label-row">
+              <label for="login-pass">Password</label>
+            </div>
+            <div class="input-pill">
+              <input id="login-pass" type="password" placeholder="Enter your password" required />
+              <button type="button" class="eye-btn" data-toggle="login-pass" aria-label="Toggle password">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <label class="remember-row">
+            <input type="checkbox" id="remember-session" checked />
+            <span>Keep me signed in (Auto-Login on this device)</span>
+          </label>
+          <button type="submit" class="btn-obsidian" id="btn-login">
+            <span>Sign In</span>
+          </button>
+        </form>
+
+        <form id="form-key" class="auth-form">
+          <div class="field-group">
+            <label for="key-input">License Key</label>
+            <div class="input-pill">
+              <input id="key-input" type="text" class="mono" placeholder="ONYX-XXXX-XXXX-XXXX" required />
+            </div>
+          </div>
+          <p class="hint-text">Single-key access for ONYX CORE &amp; MULTI LOADER.</p>
+          <button type="submit" class="btn-obsidian" id="btn-key">
+            <span>Authenticate Key</span>
+          </button>
+        </form>
+
+        <div id="auth-feedback" class="auth-feedback" role="alert"></div>
+
+        <div class="auth-footer">
+          <div class="social-pills">
+            <a class="social-pill" href="https://discord.com/invite/vUBtTUUzNV" target="_blank" rel="noopener">Discord</a>
+            <a class="social-pill yt" href="https://www.youtube.com/@onyxcore.cheats" target="_blank" rel="noopener">YouTube</a>
+          </div>
+          <span class="mono">uidonyx.pages.dev</span>
+        </div>
+      </div>
+
+      <div class="auth-right">
+        <canvas id="dot-matrix-canvas"></canvas>
+        <div class="matrix-overlay-tag">
+          <span class="mono">CORE // HARDENED</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- DASHBOARD VIEW (Sidebar Console matching xenomods.bond) -->
+  <div id="dash-view" class="console-layout hidden">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand-mark">
+          <img src="/logo.jpg" alt="ONYX CORE" class="brand-logo-img" />
+          <div>
+            <div class="brand-name">ONYX CORE</div>
+            <div class="sidebar-sub">ONYX LIB BYPASS</div>
+          </div>
+        </div>
+        <span id="nav-role" class="role-badge">USER</span>
+      </div>
+
+      <div class="credits-box">
+        <div class="stat-label" style="margin-bottom:4px">ACTIVE SCOPE</div>
+        <div class="credits-val" id="sidebar-scope">&infin; Unlimited</div>
+        <div class="stat-sub">ONYX CORE // OnyxAuth</div>
+      </div>
+
+      <div class="nav-section-label">WORKSPACE</div>
+      <nav class="side-nav" id="dash-tabs"></nav>
+
+      <div class="info-box">
+        <div class="info-title">User vs Key Info</div>
+        <p><strong>Create User</strong> creates an EXE customer login (username + pass). <strong>Create Key</strong> issues single-key licenses synced with ONYX CORE.exe.</p>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="social-pills" style="justify-content:space-between">
+          <a class="social-pill" href="https://discord.com/invite/vUBtTUUzNV" target="_blank" rel="noopener">Discord</a>
+          <a class="social-pill yt" href="https://www.youtube.com/@onyxcore.cheats" target="_blank" rel="noopener">YouTube</a>
+        </div>
+        <div class="user-pill" style="width:100%;justify-content:flex-start">
+          <div id="nav-avatar" class="auto-logo"></div>
+          <div style="overflow:hidden">
+            <div id="nav-user" class="mono" style="font-size:12px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap">...</div>
+            <div style="font-size:10px;color:var(--text-muted)">Authenticated</div>
+          </div>
+        </div>
+        <button type="button" id="btn-logout" class="btn-exit">Exit Session</button>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="console-topbar">
+        <div class="crumb" id="dash-crumb">OnyxAuth / Overview</div>
+        <div class="topbar-actions">
+          <button type="button" class="btn-sm" id="btn-sync-data">Sync Data</button>
+        </div>
+      </header>
+      <main class="dash-content" id="dash-content"></main>
+    </div>
+  </div>
+
+  <script src="/particle-rays.js?v=6"></script>
+  <script src="/app.js?v=6"></script>
+</body>
+</html>
